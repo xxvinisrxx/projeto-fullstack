@@ -35,3 +35,24 @@
 .product-detail__empty {
   text-align: center;
 }
+
+.product-detail__quantity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+
+  button {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid $color-border;
+    border-radius: 50%;
+    background: $color-surface;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+}
+
+.product-detail__added {
+  color: #1e6b3a;
+}

@@ -51,6 +51,30 @@ Enquanto não há backend, o login é simulado em `core/auth/auth.service.ts`:
 | `admin@vysweets.com` | `admin:access`, `products:manage` |
 | `equipe@vysweets.com` | `admin:access` |
 
+## Camada de API (mock)
+
+Ainda não há backend: as requisições passam pelo `HttpClient` normalmente e um interceptor responde com dados estáticos.
+
+```
+src/environments/environment.ts      # baseUrl, useMocks e atraso simulado
+src/app/core/api/
+├── provide-api.ts                   # provideApi(): HttpClient + interceptors (equivalente a um "ApiModule")
+├── api-client.ts                    # get/post/put/delete com o baseUrl
+├── api-error.ts                     # formato único de erro (ApiError)
+├── interceptors/
+│   ├── http-error.interceptor.ts    # converte qualquer erro HTTP em ApiError
+│   └── mock-api.interceptor.ts      # responde com os mocks quando useMocks = true
+└── mocks/
+    ├── data/                        # dados estáticos (produtos...)
+    └── mock-routes.ts               # "endpoints" falsos: GET /products, POST /orders...
+```
+
+- Services por domínio usam o `ApiClient`: `ProductService`, `OrderService`, `ContactService`.
+- `CartStore` (`BehaviorSubject`) compartilha a encomenda entre cardápio, header e checkout.
+- `toLoadState()` (`shared/rxjs`) transforma uma requisição em `loading | success | error` para o template.
+- **Quando a API existir:** ajuste `baseUrl` e coloque `useMocks: false` em `environment.ts`. Nada nas telas muda.
+- Para criar um endpoint fake novo, adicione uma entrada em `mock-routes.ts`.
+
 ## Development server
 
 To start a local development server, run:

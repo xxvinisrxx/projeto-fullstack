@@ -1,6 +1,8 @@
+import { AsyncPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
+import { CartStore } from '../../cart/cart.store';
 
 interface NavLink {
   label: string;
@@ -9,7 +11,7 @@ interface NavLink {
 }
 
 @Component({
-  imports: [RouterLink, RouterLinkActive],
+  imports: [AsyncPipe, RouterLink, RouterLinkActive],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',
@@ -17,6 +19,7 @@ interface NavLink {
 export class Header {
   protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  protected readonly cartCount$ = inject(CartStore).count$;
 
   protected readonly menuOpen = signal(false);
   protected readonly links: NavLink[] = [

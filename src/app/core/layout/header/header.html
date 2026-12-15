@@ -22,6 +22,17 @@
           >{{ link.label }}</a
         >
       }
+      <a
+        class="header__cart"
+        routerLink="/encomenda"
+        routerLinkActive="active"
+        (click)="closeMenu()"
+      >
+        Encomenda
+        @if (cartCount$ | async; as count) {
+          <span class="header__badge">{{ count }}</span>
+        }
+      </a>
       @if (auth.isAuthenticated()) {
         <a routerLink="/admin" routerLinkActive="active" (click)="closeMenu()">Admin</a>
         <button class="header__logout" type="button" (click)="logout()">Sair</button>

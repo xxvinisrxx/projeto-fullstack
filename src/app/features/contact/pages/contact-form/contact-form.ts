@@ -1,5 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { finalize } from 'rxjs';
+import { ApiError } from '../../../../core/api/api-error';
+import { ContactService } from '../../../../core/contact/contact.service';
 import { SectionHeader } from '../../../../shared/components/section-header/section-header';
 
 @Component({
@@ -9,7 +12,11 @@ import { SectionHeader } from '../../../../shared/components/section-header/sect
   templateUrl: './contact-form.html',
 })
 export class ContactForm {
+  private readonly contactService = inject(ContactService);
+
+  protected readonly sending = signal(false);
   protected readonly sent = signal(false);
+  protected readonly error = signal<string | null>(null);
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
@@ -21,8 +28,17 @@ export class ContactForm {
       this.form.markAllAsTouched();
       return;
     }
-    // TODO: send to backend when the API is available.
-    this.sent.set(true);
-    this.form.reset();
+    this.sending.set(true);
+    this.error.set(null);
+    this.contactService
+      .send(this.form.getRawValue())
+      .pipe(finalize(() => this.sending.set(false)))
+      .subscribe({
+        next: () => {
+          this.sent.set(true);
+          this.form.reset();
+        },
+        error: (error: ApiError) => this.error.set(error.message),
+      });
   }
 }

@@ -1,21 +1,29 @@
 <h1>Produtos</h1>
-<div class="products">
-  <table>
-    <thead>
-      <tr>
-        <th>Nome</th>
-        <th>Preço</th>
-        <th>Destaque</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (product of products; track product.slug) {
-        <tr>
-          <td>{{ product.name }}</td>
-          <td>{{ product.price | currency }}</td>
-          <td>{{ product.featured ? 'Sim' : 'Não' }}</td>
-        </tr>
-      }
-    </tbody>
-  </table>
-</div>
+@if (products$ | async; as state) {
+  @if (state.status === 'loading') {
+    <app-loader />
+  } @else if (state.status === 'error') {
+    <p>{{ state.error.message }}</p>
+  } @else {
+    <div class="products">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Destaque</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of state.data; track product.slug) {
+            <tr>
+              <td>{{ product.name }}</td>
+              <td>{{ product.price | currency }}</td>
+              <td>{{ product.featured ? 'Sim' : 'Não' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+}

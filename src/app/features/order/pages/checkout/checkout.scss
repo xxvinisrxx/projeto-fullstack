@@ -1,0 +1,102 @@
+@use 'styles/variables' as *;
+@use 'styles/breakpoints' as bp;
+
+.checkout {
+  padding: 3rem 1rem;
+}
+
+.checkout__empty {
+  text-align: center;
+}
+
+.checkout__layout {
+  display: grid;
+  gap: 2rem;
+
+  @include bp.up(md) {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+
+.checkout__items {
+  margin: 0;
+  padding: 1rem;
+  list-style: none;
+  background: $color-surface;
+  border-radius: $radius;
+  box-shadow: $shadow;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid $color-border;
+
+    div:first-child {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}
+
+.checkout__qty {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  button {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid $color-border;
+    border-radius: 50%;
+    background: $color-surface;
+    cursor: pointer;
+  }
+
+  .checkout__remove {
+    width: auto;
+    border: none;
+    color: $color-muted;
+    font: inherit;
+    font-size: 0.9rem;
+    text-decoration: underline;
+  }
+}
+
+.checkout__total {
+  border-bottom: none !important;
+  font-size: 1.15rem;
+}
+
+.checkout__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-weight: 500;
+  }
+
+  input,
+  textarea {
+    padding: 0.75rem;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    font: inherit;
+
+    &.ng-invalid.ng-touched {
+      border-color: #c0392b;
+    }
+  }
+}
+
+.checkout__error {
+  margin: 0;
+  color: #c0392b;
+}

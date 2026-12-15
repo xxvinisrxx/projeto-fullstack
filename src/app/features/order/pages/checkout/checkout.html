@@ -1,0 +1,69 @@
+<section class="container checkout">
+  <app-section-header title="Sua encomenda" subtitle="Revise os itens e informe seus dados" />
+
+  @if (vm$ | async; as vm) {
+    @if (vm.items.length === 0) {
+      <p class="checkout__empty">
+        Sua encomenda está vazia. <a routerLink="/cardapio">Escolher pudins</a>
+      </p>
+    } @else {
+      <div class="checkout__layout">
+        <ul class="checkout__items">
+          @for (item of vm.items; track item.slug) {
+            <li>
+              <div>
+                <strong>{{ item.name }}</strong>
+                <span>{{ item.unitPrice | currency }}</span>
+              </div>
+              <div class="checkout__qty">
+                <button
+                  type="button"
+                  aria-label="Diminuir"
+                  (click)="cart.updateQuantity(item.slug, item.quantity - 1)"
+                >
+                  −
+                </button>
+                <span>{{ item.quantity }}</span>
+                <button
+                  type="button"
+                  aria-label="Aumentar"
+                  (click)="cart.updateQuantity(item.slug, item.quantity + 1)"
+                >
+                  +
+                </button>
+                <button class="checkout__remove" type="button" (click)="cart.remove(item.slug)">
+                  Remover
+                </button>
+              </div>
+            </li>
+          }
+          <li class="checkout__total">
+            <span>Total</span>
+            <strong>{{ vm.total | currency }}</strong>
+          </li>
+        </ul>
+
+        <form class="checkout__form" [formGroup]="form" (ngSubmit)="submit()">
+          <label>
+            Nome
+            <input type="text" formControlName="name" autocomplete="name" />
+          </label>
+          <label>
+            Telefone / WhatsApp
+            <input type="tel" formControlName="phone" autocomplete="tel" />
+          </label>
+          <label>
+            Observações
+            <textarea rows="3" formControlName="notes"></textarea>
+          </label>
+          @if (error()) {
+            <p class="checkout__error">{{ error() }}</p>
+          }
+          <button class="btn" type="submit" [disabled]="sending()">
+            {{ sending() ? 'Enviando...' : 'Confirmar encomenda' }}
+          </button>
+        </form>
+      </div>
+    }
+  }
+</section>
