@@ -45,7 +45,9 @@ a {
   border-radius: $radius;
   background: $color-primary;
   color: #fff;
+  font: inherit;
   font-weight: 600;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
 
