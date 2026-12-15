@@ -1,26 +1,39 @@
-<section class="hero">
-  <div class="container hero__content">
-    @if (content$ | async; as content) {
+@if (content$ | async; as content) {
+  <section class="hero">
+    <div class="container hero__content">
       <h1>{{ content.heroTitle }}</h1>
       <p>{{ content.heroSubtitle }}</p>
-    }
-    <a class="btn" routerLink="/cardapio">Ver cardápio</a>
-  </div>
-</section>
+      <a class="btn" routerLink="/cardapio">Ver cardápio</a>
+    </div>
+  </section>
 
-<section class="container featured">
-  <app-section-header title="Mais pedidos" subtitle="Os favoritos dos nossos clientes" />
-  @if (featured$ | async; as state) {
-    @if (state.status === 'loading') {
-      <app-loader />
-    } @else if (state.status === 'error') {
-      <p class="featured__error">{{ state.error.message }}</p>
-    } @else {
-      <div class="featured__grid">
-        @for (product of state.data; track product.slug) {
-          <app-product-card [product]="product" />
-        }
-      </div>
+  <!-- Each section is toggled in Admin > Conteúdo do site and only loaded when enabled. -->
+  @if (content.homeSections.menu) {
+    @defer (on viewport) {
+      <app-featured-products />
+    } @placeholder {
+      <div class="home-placeholder"></div>
     }
   }
-</section>
+  @if (content.homeSections.about) {
+    @defer (on viewport) {
+      <app-home-about [text]="content.aboutText" />
+    } @placeholder {
+      <div class="home-placeholder"></div>
+    }
+  }
+  @if (content.homeSections.partners) {
+    @defer (on viewport) {
+      <app-home-partners />
+    } @placeholder {
+      <div class="home-placeholder"></div>
+    }
+  }
+  @if (content.homeSections.contact) {
+    @defer (on viewport) {
+      <app-home-contact [content]="content" />
+    } @placeholder {
+      <div class="home-placeholder"></div>
+    }
+  }
+}

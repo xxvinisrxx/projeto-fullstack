@@ -1,0 +1,19 @@
+<section class="container home-section">
+  <app-section-header title="Mais pedidos" subtitle="Os favoritos dos nossos clientes" />
+  @if (featured$ | async; as state) {
+    @if (state.status === 'loading') {
+      <app-loader />
+    } @else if (state.status === 'error') {
+      <p class="home-section__error">{{ state.error.message }}</p>
+    } @else {
+      <div class="featured__grid">
+        @for (product of state.data; track product.slug) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    }
+  }
+  <div class="home-section__actions">
+    <a class="btn btn--outline" routerLink="/cardapio">Ver cardápio completo</a>
+  </div>
+</section>

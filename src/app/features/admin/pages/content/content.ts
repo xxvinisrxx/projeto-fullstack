@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, take } from 'rxjs';
 import { ApiError } from '../../../../core/api/api-error';
+import { HOME_SECTIONS } from '../../../../core/site-content/site-content.model';
 import { SiteContentService } from '../../../../core/site-content/site-content.service';
 import { FieldError } from '../../../../shared/components/field-error/field-error';
 import { phoneValidator } from '../../../../shared/validators/phone.validator';
@@ -10,21 +11,31 @@ import { phoneValidator } from '../../../../shared/validators/phone.validator';
 @Component({
   imports: [ReactiveFormsModule, FieldError],
   selector: 'app-content',
+  styleUrl: './content.scss',
   templateUrl: './content.html',
 })
 export class Content implements OnInit {
   private readonly siteContent = inject(SiteContentService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly fb = inject(NonNullableFormBuilder);
+
+  protected readonly homeSections = HOME_SECTIONS;
 
   protected readonly saving = signal(false);
   protected readonly feedback = signal<{ type: 'success' | 'error'; text: string } | null>(null);
-  protected readonly form = inject(NonNullableFormBuilder).group({
+  protected readonly form = this.fb.group({
     heroTitle: ['', Validators.required],
     heroSubtitle: ['', Validators.required],
     aboutText: ['', Validators.required],
     phone: ['', [Validators.required, phoneValidator]],
     email: ['', [Validators.required, Validators.email]],
     instagram: [''],
+    homeSections: this.fb.group({
+      menu: [true],
+      about: [false],
+      partners: [false],
+      contact: [false],
+    }),
   });
 
   ngOnInit(): void {

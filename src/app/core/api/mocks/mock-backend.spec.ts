@@ -4,6 +4,8 @@ import { AuthService } from '../../auth/auth.service';
 import { OrderService } from '../../orders/order.service';
 import { PartnerService } from '../../partners/partner.service';
 import { ProductService } from '../../products/product.service';
+import { SiteContentService } from '../../site-content/site-content.service';
+import { SITE_CONTENT_MOCK } from './data/site-content.mock';
 import { ApiError } from '../api-error';
 import { provideApi } from '../provide-api';
 
@@ -76,5 +78,12 @@ describe('mock backend', () => {
       partners.partners$.pipe(filter((list) => list.length > 3)),
     );
     expect(updated.map((p) => p.name)).toContain('Doceria Teste');
+  });
+
+  it('should fill home sections for content saved before they existed', async () => {
+    const { homeSections: _, ...legacy } = SITE_CONTENT_MOCK;
+    localStorage.setItem('vysweets.mock-db', JSON.stringify({ siteContent: legacy }));
+    const content = await firstValueFrom(TestBed.inject(SiteContentService).content$);
+    expect(content.homeSections).toEqual(SITE_CONTENT_MOCK.homeSections);
   });
 });

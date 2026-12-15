@@ -36,6 +36,17 @@
     Instagram
     <input type="text" formControlName="instagram" />
   </label>
+  <fieldset class="admin-form__full home-sections" formGroupName="homeSections">
+    <legend>Seções da página inicial</legend>
+    <p>Escolha quais páginas também aparecem na tela Início, abaixo do topo.</p>
+    @for (section of homeSections; track section.key) {
+      <label class="home-sections__toggle">
+        <input type="checkbox" role="switch" [formControlName]="section.key" />
+        <span class="home-sections__switch" aria-hidden="true"></span>
+        {{ section.label }}
+      </label>
+    }
+  </fieldset>
   <div class="admin-form__actions">
     <button class="btn btn--small" type="submit" [disabled]="saving()">
       {{ saving() ? 'Salvando...' : 'Salvar alterações' }}
