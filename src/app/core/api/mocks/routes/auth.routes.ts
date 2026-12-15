@@ -1,4 +1,4 @@
-import { LoginRequest, Session } from '../../../auth/auth.model';
+import { LoginRequest, Session, User } from '../../../auth/auth.model';
 import { readDatabase } from '../mock-database';
 import { MockHttpError, MockRoute } from '../mock-router';
 import { createMockToken } from '../mock-token';
@@ -16,6 +16,15 @@ export const AUTH_MOCK_ROUTES: MockRoute[] = [
 
       const { password: _, ...publicUser } = user;
       return { token: createMockToken(user.email), user: publicUser };
+    },
+  },
+  {
+    method: 'GET',
+    path: '/auth/me',
+    handler: ({ user }): User => {
+      if (!user) throw new MockHttpError(401, 'Sessão expirada. Faça login novamente.');
+      const { password: _, ...publicUser } = user;
+      return publicUser;
     },
   },
 ];
