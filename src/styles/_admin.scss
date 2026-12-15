@@ -74,7 +74,8 @@
   }
 }
 
-.btn--ghost {
+// `.btn.` prefix: these modifiers must win over the global `.btn` defined later in styles.scss.
+.btn.btn--ghost {
   background: transparent;
   color: $color-primary;
   border: 1px solid $color-primary;
@@ -84,7 +85,7 @@
   }
 }
 
-.btn--danger {
+.btn.btn--danger {
   background: #c0392b;
 
   &:hover {
@@ -92,7 +93,7 @@
   }
 }
 
-.btn--small {
+.btn.btn--small {
   padding: 0.4rem 0.8rem;
   font-size: 0.85rem;
 }
