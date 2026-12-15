@@ -28,9 +28,13 @@ export class Dashboard {
     messages: inject(ContactService)
       .getAll()
       .pipe(catchError(() => of([]))),
+    // getAll() is a cached stream that never completes; take(1) lets forkJoin emit.
     products: inject(ProductService)
       .getAll()
-      .pipe(catchError(() => of([]))),
+      .pipe(
+        take(1),
+        catchError(() => of([])),
+      ),
   }).pipe(
     map(({ orders, messages, products }) => ({
       pendingOrders: orders.filter((o) => o.status === 'received' || o.status === 'preparing')
