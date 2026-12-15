@@ -11,5 +11,5 @@ export const authGuard: CanMatchFn & CanActivateFn = () => {
   }
 
   const returnUrl = router.currentNavigation()?.initialUrl.toString() ?? '/';
-  return router.createUrlTree(['/acesso/login'], { queryParams: { returnUrl } });
+  return router.createUrlTree(['/admin/login'], { queryParams: { returnUrl } });
 };

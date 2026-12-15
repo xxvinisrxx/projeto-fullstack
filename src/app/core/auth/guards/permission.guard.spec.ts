@@ -23,7 +23,7 @@ describe('permissionGuard', () => {
 
   it('should redirect when the user is not logged in', () => {
     const result = run(['admin:access']) as UrlTree;
-    expect(TestBed.inject(Router).serializeUrl(result)).toBe('/acesso/sem-permissao');
+    expect(TestBed.inject(Router).serializeUrl(result)).toBe('/admin/sem-permissao');
   });
 
   it('should allow a user with every required permission', async () => {

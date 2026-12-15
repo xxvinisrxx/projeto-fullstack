@@ -34,6 +34,6 @@ export class Admin {
 
   protected logout(): void {
     this.auth.logout();
-    this.router.navigateByUrl('/acesso/login');
+    this.router.navigateByUrl('/admin/login');
   }
 }
