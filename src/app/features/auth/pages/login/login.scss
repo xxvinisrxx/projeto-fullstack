@@ -1,0 +1,30 @@
+@use 'styles/variables' as *;
+
+.login {
+  max-width: 420px;
+  padding: 3rem 1rem;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  input {
+    padding: 0.75rem;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    font: inherit;
+  }
+}
+
+.login__error {
+  margin: 0;
+  color: #c0392b;
+}

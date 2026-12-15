@@ -1,0 +1,8 @@
+<article class="product-card">
+  <h2>{{ product().name }}</h2>
+  <p>{{ product().shortDescription }}</p>
+  <div class="product-card__footer">
+    <strong>{{ product().price | currency }}</strong>
+    <a [routerLink]="['/cardapio', product().slug]">Ver detalhes</a>
+  </div>
+</article>

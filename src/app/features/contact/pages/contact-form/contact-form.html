@@ -1,0 +1,23 @@
+<section class="container contact">
+  <app-section-header title="Contato" subtitle="Faça sua encomenda ou tire suas dúvidas" />
+
+  @if (sent()) {
+    <p class="contact__success">Mensagem enviada! Em breve entraremos em contato.</p>
+  }
+
+  <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Nome
+      <input type="text" formControlName="name" autocomplete="name" />
+    </label>
+    <label>
+      E-mail
+      <input type="email" formControlName="email" autocomplete="email" />
+    </label>
+    <label>
+      Mensagem
+      <textarea rows="5" formControlName="message"></textarea>
+    </label>
+    <button class="btn" type="submit">Enviar</button>
+  </form>
+</section>

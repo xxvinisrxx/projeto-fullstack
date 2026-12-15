@@ -1,0 +1,13 @@
+<section class="container login">
+  <h1>Área restrita</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      E-mail
+      <input type="email" formControlName="email" autocomplete="email" />
+    </label>
+    @if (error()) {
+      <p class="login__error">Usuário não encontrado.</p>
+    }
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+</section>

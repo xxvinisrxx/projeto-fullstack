@@ -1,0 +1,16 @@
+<section class="hero">
+  <div class="container hero__content">
+    <h1>Pudins artesanais que derretem na boca</h1>
+    <p>Receitas de família, ingredientes selecionados e muito carinho em cada pedaço.</p>
+    <a class="btn" routerLink="/cardapio">Ver cardápio</a>
+  </div>
+</section>
+
+<section class="container featured">
+  <app-section-header title="Mais pedidos" subtitle="Os favoritos dos nossos clientes" />
+  <div class="featured__grid">
+    @for (product of featured; track product.slug) {
+      <app-product-card [product]="product" />
+    }
+  </div>
+</section>

@@ -1,0 +1,53 @@
+@use 'styles/variables' as *;
+@use 'styles/breakpoints' as bp;
+
+.hero {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, $color-accent, $color-bg);
+  text-align: center;
+
+  @include bp.up(md) {
+    padding: 6rem 0;
+  }
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: $color-primary-dark;
+
+    @include bp.up(md) {
+      font-size: 3rem;
+    }
+  }
+
+  p {
+    margin: 0;
+    max-width: 560px;
+    color: $color-muted;
+  }
+}
+
+.featured {
+  padding: 3rem 1rem;
+}
+
+.featured__grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+
+  @include bp.up(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp.up(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

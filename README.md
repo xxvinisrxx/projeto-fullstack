@@ -1,6 +1,55 @@
-# ProjetoFullstack
+# VySweets — Landing page
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.3.
+Landing page responsiva da VySweets (pudins artesanais), feita em Angular (standalone + SCSS).
+
+## Estrutura
+
+```
+src/
+├── styles/                    # variáveis e mixins de breakpoint (SCSS)
+└── app/
+    ├── app.routes.ts          # rotas pai (lazy loading com loadChildren)
+    ├── core/                  # singletons usados pelo app inteiro
+    │   ├── auth/              # AuthService, modelos e guards (authGuard, permissionGuard)
+    │   ├── layout/            # header e footer
+    │   └── products/          # modelo e serviço de produtos
+    ├── shared/components/     # componentes reutilizáveis (section-header, product-card)
+    └── features/              # uma pasta por página pai
+        ├── home/              # /  e  /sobre
+        ├── menu/              # /cardapio  e  /cardapio/:slug
+        ├── contact/           # /contato
+        ├── auth/              # /acesso/login  e  /acesso/sem-permissao
+        ├── admin/             # /admin/painel  e  /admin/produtos (protegido)
+        └── not-found/         # 404
+```
+
+## Rotas e lazy loading
+
+- Cada página pai é carregada com `loadChildren` (`features/<pai>/<pai>.routes.ts`).
+- Cada página filha é carregada com `loadComponent`, então só é baixada ao ser acessada.
+- Para criar uma nova página pai: crie `features/<nome>/<nome>.routes.ts`, as páginas em `pages/` e registre em `app.routes.ts`.
+
+## Permissões (guards)
+
+- `authGuard`: exige usuário logado; senão redireciona para `/acesso/login?returnUrl=...`.
+- `permissionGuard`: lê `data.permissions` da rota e exige todas; senão redireciona para `/acesso/sem-permissao`.
+- Use `canMatch` na rota pai (o chunk nem é baixado sem permissão) e `canActivate` nas filhas.
+
+```ts
+{
+  path: 'admin',
+  canMatch: [authGuard, permissionGuard],
+  data: { permissions: ['admin:access'] },
+  loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+}
+```
+
+Enquanto não há backend, o login é simulado em `core/auth/auth.service.ts`:
+
+| E-mail | Permissões |
+| --- | --- |
+| `admin@vysweets.com` | `admin:access`, `products:manage` |
+| `equipe@vysweets.com` | `admin:access` |
 
 ## Development server
 

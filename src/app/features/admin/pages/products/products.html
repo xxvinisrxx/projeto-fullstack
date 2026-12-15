@@ -1,0 +1,21 @@
+<h1>Produtos</h1>
+<div class="products">
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Preço</th>
+        <th>Destaque</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of products; track product.slug) {
+        <tr>
+          <td>{{ product.name }}</td>
+          <td>{{ product.price | currency }}</td>
+          <td>{{ product.featured ? 'Sim' : 'Não' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
