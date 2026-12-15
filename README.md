@@ -44,12 +44,26 @@ src/
 }
 ```
 
-Enquanto não há backend, o login é simulado em `core/auth/auth.service.ts`:
+Enquanto não há backend, o login (e-mail + senha) é validado pelo endpoint mock `POST /auth/login`
+(`core/api/mocks/data/users.mock.ts`):
 
-| E-mail | Permissões |
-| --- | --- |
-| `admin@vysweets.com` | `admin:access`, `products:manage` |
-| `equipe@vysweets.com` | `admin:access` |
+| E-mail | Senha | Abas do painel |
+| --- | --- | --- |
+| `admin@vysweets.com` | `admin123` | todas |
+| `equipe@vysweets.com` | `equipe123` | Visão geral, Encomendas, Mensagens |
+
+## Painel administrativo (`/admin`)
+
+| Aba | Rota | Permissão |
+| --- | --- | --- |
+| Visão geral | `/admin/painel` | `admin:access` |
+| Encomendas (lista, filtro e status) | `/admin/encomendas` | `orders:manage` |
+| Produtos (criar, editar, excluir) | `/admin/produtos` | `products:manage` |
+| Mensagens do contato | `/admin/mensagens` | `messages:manage` |
+| Conteúdo do site (textos e contatos) | `/admin/conteudo` | `content:manage` |
+
+O painel tem layout próprio (sem header/footer do site). As abas sem permissão ficam ocultas e também
+são bloqueadas pelo `permissionGuard`.
 
 ## Camada de API (mock)
 
@@ -62,18 +76,22 @@ src/app/core/api/
 ├── api-client.ts                    # get/post/put/delete com o baseUrl
 ├── api-error.ts                     # formato único de erro (ApiError)
 ├── interceptors/
+│   ├── auth-token.interceptor.ts    # envia o token da sessão; 401 faz logout
 │   ├── http-error.interceptor.ts    # converte qualquer erro HTTP em ApiError
 │   └── mock-api.interceptor.ts      # responde com os mocks quando useMocks = true
 └── mocks/
-    ├── data/                        # dados estáticos (produtos...)
-    └── mock-routes.ts               # "endpoints" falsos: GET /products, POST /orders...
+    ├── data/                        # dados iniciais (produtos, usuários, conteúdo do site)
+    ├── mock-database.ts             # "banco" mock salvo no localStorage (vysweets.mock-db)
+    ├── routes/                      # endpoints falsos por domínio (auth, products, orders...)
+    └── mock-routes.ts               # junta todas as rotas mock
 ```
 
 - Services por domínio usam o `ApiClient`: `ProductService`, `OrderService`, `ContactService`.
 - `CartStore` (`BehaviorSubject`) compartilha a encomenda entre cardápio, header e checkout.
 - `toLoadState()` (`shared/rxjs`) transforma uma requisição em `loading | success | error` para o template.
 - **Quando a API existir:** ajuste `baseUrl` e coloque `useMocks: false` em `environment.ts`. Nada nas telas muda.
-- Para criar um endpoint fake novo, adicione uma entrada em `mock-routes.ts`.
+- Encomendas, mensagens, produtos e conteúdo editados no painel ficam salvos no `localStorage` do navegador. Para voltar aos dados iniciais, apague a chave `vysweets.mock-db`.
+- Para criar um endpoint fake novo, adicione uma entrada no arquivo do domínio em `mocks/routes/`.
 
 ## Development server
 

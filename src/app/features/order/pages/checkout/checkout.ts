@@ -6,10 +6,12 @@ import { combineLatest, finalize } from 'rxjs';
 import { ApiError } from '../../../../core/api/api-error';
 import { CartStore } from '../../../../core/cart/cart.store';
 import { OrderService } from '../../../../core/orders/order.service';
+import { FieldError } from '../../../../shared/components/field-error/field-error';
 import { SectionHeader } from '../../../../shared/components/section-header/section-header';
+import { phoneValidator } from '../../../../shared/validators/phone.validator';
 
 @Component({
-  imports: [AsyncPipe, CurrencyPipe, ReactiveFormsModule, RouterLink, SectionHeader],
+  imports: [AsyncPipe, CurrencyPipe, ReactiveFormsModule, RouterLink, FieldError, SectionHeader],
   selector: 'app-checkout',
   styleUrl: './checkout.scss',
   templateUrl: './checkout.html',
@@ -24,7 +26,7 @@ export class Checkout {
   protected readonly error = signal<string | null>(null);
   protected readonly form = inject(NonNullableFormBuilder).group({
     name: ['', Validators.required],
-    phone: ['', [Validators.required, Validators.pattern(/^[\d\s()+-]{10,}$/)]],
+    phone: ['', [Validators.required, phoneValidator]],
     notes: [''],
   });
 

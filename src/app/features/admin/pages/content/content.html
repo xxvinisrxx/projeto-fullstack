@@ -1,0 +1,44 @@
+<div class="admin-page__header">
+  <h1>Conteúdo do site</h1>
+</div>
+
+@if (feedback(); as message) {
+  <p class="feedback feedback--{{ message.type }}">{{ message.text }}</p>
+}
+
+<form class="admin-card admin-form" [formGroup]="form" (ngSubmit)="save()">
+  <label class="admin-form__full">
+    Título principal (página inicial)
+    <input type="text" formControlName="heroTitle" />
+    <app-field-error [control]="form.controls.heroTitle" />
+  </label>
+  <label class="admin-form__full">
+    Subtítulo (página inicial)
+    <input type="text" formControlName="heroSubtitle" />
+    <app-field-error [control]="form.controls.heroSubtitle" />
+  </label>
+  <label class="admin-form__full">
+    Texto da página Sobre
+    <textarea rows="5" formControlName="aboutText"></textarea>
+    <app-field-error [control]="form.controls.aboutText" />
+  </label>
+  <label>
+    Telefone / WhatsApp
+    <input type="tel" formControlName="phone" />
+    <app-field-error [control]="form.controls.phone" />
+  </label>
+  <label>
+    E-mail
+    <input type="email" formControlName="email" />
+    <app-field-error [control]="form.controls.email" />
+  </label>
+  <label>
+    Instagram
+    <input type="text" formControlName="instagram" />
+  </label>
+  <div class="admin-form__actions">
+    <button class="btn btn--small" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Salvando...' : 'Salvar alterações' }}
+    </button>
+  </div>
+</form>

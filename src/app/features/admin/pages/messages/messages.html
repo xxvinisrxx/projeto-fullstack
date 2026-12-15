@@ -1,0 +1,45 @@
+<div class="admin-page__header">
+  <h1>Mensagens</h1>
+</div>
+
+@if (error()) {
+  <p class="feedback feedback--error">{{ error() }}</p>
+}
+
+@if (messages$ | async; as state) {
+  @if (state.status === 'loading') {
+    <app-loader />
+  } @else if (state.status === 'error') {
+    <p class="feedback feedback--error">{{ state.error.message }}</p>
+  } @else {
+    <ul class="admin-list">
+      @for (message of state.data; track message.id) {
+        <li class="admin-card" [class.messages__unread]="!message.read">
+          <div class="messages__head">
+            <span>
+              <strong>{{ message.name }}</strong> · {{ message.email }} ·
+              {{ message.receivedAt | date: 'dd/MM/yyyy HH:mm' }}
+            </span>
+            @if (!message.read) {
+              <span class="badge badge--received">Nova</span>
+            }
+          </div>
+          <p>{{ message.message }}</p>
+          <div class="messages__actions">
+            @if (!message.read) {
+              <button class="btn btn--small btn--ghost" type="button" (click)="markAsRead(message)">
+                Marcar como lida
+              </button>
+            }
+            <a class="btn btn--small btn--ghost" [href]="'mailto:' + message.email">Responder</a>
+            <button class="btn btn--small btn--danger" type="button" (click)="remove(message)">
+              Excluir
+            </button>
+          </div>
+        </li>
+      } @empty {
+        <p>Nenhuma mensagem recebida.</p>
+      }
+    </ul>
+  }
+}

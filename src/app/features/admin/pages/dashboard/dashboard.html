@@ -1,2 +1,48 @@
-<h1>Olá, {{ user()?.name }}</h1>
-<p>Bem-vindo ao painel da VySweets.</p>
+<div class="admin-page__header">
+  <h1>Olá, {{ user()?.name }}</h1>
+</div>
+
+@if (summary$ | async; as state) {
+  @if (state.status === 'loading') {
+    <app-loader />
+  } @else if (state.status === 'error') {
+    <p class="feedback feedback--error">{{ state.error.message }}</p>
+  } @else {
+    <div class="dashboard__stats">
+      <a class="admin-card" routerLink="../encomendas">
+        <span>Encomendas pendentes</span>
+        <strong>{{ state.data.pendingOrders }}</strong>
+      </a>
+      <div class="admin-card">
+        <span>Faturamento</span>
+        <strong>{{ state.data.revenue | currency }}</strong>
+      </div>
+      <a class="admin-card" routerLink="../mensagens">
+        <span>Mensagens não lidas</span>
+        <strong>{{ state.data.unreadMessages }}</strong>
+      </a>
+      <div class="admin-card">
+        <span>Produtos no cardápio</span>
+        <strong>{{ state.data.productCount }}</strong>
+      </div>
+    </div>
+
+    <section class="admin-card">
+      <h2>Últimas encomendas</h2>
+      @for (order of state.data.recentOrders; track order.id) {
+        <div class="dashboard__order">
+          <span>
+            <strong>{{ order.id }}</strong> · {{ order.customer.name }} ·
+            {{ order.createdAt | date: 'dd/MM HH:mm' }}
+          </span>
+          <span>
+            {{ order.total | currency }}
+            <span class="badge badge--{{ order.status }}">{{ statusLabels[order.status] }}</span>
+          </span>
+        </div>
+      } @empty {
+        <p>Nenhuma encomenda ainda.</p>
+      }
+    </section>
+  }
+}

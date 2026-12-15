@@ -1,9 +1,18 @@
-<div class="container admin">
-  <nav class="admin__nav">
-    <a routerLink="painel" routerLinkActive="active">Painel</a>
-    <a routerLink="produtos" routerLinkActive="active">Produtos</a>
-  </nav>
-  <section class="admin__content">
+<div class="admin">
+  <aside class="admin__sidebar">
+    <a class="admin__brand" routerLink="/admin">VySweets <span>Admin</span></a>
+    <nav class="admin__tabs">
+      @for (tab of tabs(); track tab.path) {
+        <a [routerLink]="tab.path" routerLinkActive="active">{{ tab.label }}</a>
+      }
+    </nav>
+    <div class="admin__user">
+      <span>{{ auth.user()?.name }}</span>
+      <a routerLink="/">Ver site</a>
+      <button type="button" (click)="logout()">Sair</button>
+    </div>
+  </aside>
+  <main class="admin__content">
     <router-outlet />
-  </section>
+  </main>
 </div>

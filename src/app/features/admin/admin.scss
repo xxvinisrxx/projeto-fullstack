@@ -4,33 +4,96 @@
 .admin {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 2rem 1rem;
+  min-height: 100vh;
 
-  @include bp.up(md) {
+  @include bp.up(lg) {
     flex-direction: row;
   }
 }
 
-.admin__nav {
+.admin__sidebar {
   display: flex;
+  flex-direction: column;
   gap: 1rem;
+  padding: 1rem;
+  background: $color-text;
+  color: #fff;
 
-  @include bp.up(md) {
+  @include bp.up(lg) {
+    position: sticky;
+    top: 0;
+    width: 240px;
+    height: 100vh;
+    padding: 1.5rem 1rem;
+  }
+}
+
+.admin__brand {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: $color-accent;
+  text-decoration: none;
+
+  span {
+    font-weight: 400;
+    color: #fff;
+  }
+}
+
+.admin__tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+
+  @include bp.up(lg) {
+    flex: 1;
     flex-direction: column;
-    min-width: 180px;
   }
 
   a {
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    color: #f3e6d6;
     text-decoration: none;
-    font-weight: 500;
+    white-space: nowrap;
 
+    &:hover,
     &.active {
-      color: $color-primary;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
     }
+  }
+}
+
+.admin__user {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+
+  @include bp.up(lg) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  a,
+  button {
+    padding: 0;
+    background: none;
+    border: none;
+    color: $color-accent;
+    font: inherit;
+    cursor: pointer;
   }
 }
 
 .admin__content {
   flex: 1;
+  padding: 1.5rem 1rem;
+  background: $color-bg;
+
+  @include bp.up(md) {
+    padding: 2rem;
+  }
 }

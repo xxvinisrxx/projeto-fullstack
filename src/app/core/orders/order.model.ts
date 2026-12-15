@@ -11,7 +11,14 @@ export interface OrderRequest {
   items: { slug: string; quantity: number }[];
 }
 
-export type OrderStatus = 'received' | 'preparing' | 'delivered';
+export type OrderStatus = 'received' | 'preparing' | 'delivered' | 'cancelled';
+
+export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
+  received: 'Recebida',
+  preparing: 'Em preparo',
+  delivered: 'Entregue',
+  cancelled: 'Cancelada',
+};
 
 export interface Order {
   id: string;

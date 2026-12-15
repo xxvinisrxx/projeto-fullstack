@@ -2,10 +2,12 @@ import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/com
 import { inject } from '@angular/core';
 import { delay, dematerialize, materialize, of, throwError } from 'rxjs';
 import { API_CONFIG } from '../api.config';
+import { readDatabase } from '../mocks/mock-database';
 import { MockHttpError, resolveMockRoute } from '../mocks/mock-router';
 import { MOCK_ROUTES } from '../mocks/mock-routes';
+import { readMockToken } from '../mocks/mock-token';
 
-/** Answers API requests with the static mocks, simulating network latency. */
+/** Answers API requests with the mock backend, simulating latency and permission checks. */
 export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
   const { baseUrl, mockDelayMs } = inject(API_CONFIG);
   if (!req.url.startsWith(baseUrl)) {
@@ -19,7 +21,22 @@ export const mockApiInterceptor: HttpInterceptorFn = (req, next) => {
     if (!match) {
       throw new MockHttpError(404, `Rota ${req.method} ${path} não encontrada.`);
     }
-    const body = match.handler({ params: match.params, query: req.params, body: req.body });
+    const email = readMockToken(req.headers.get('Authorization'));
+    const user = email ? (readDatabase().users.find((item) => item.email === email) ?? null) : null;
+    const { permission } = match.route;
+    if (permission && !user) {
+      throw new MockHttpError(401, 'Sessão expirada. Faça login novamente.');
+    }
+    if (permission && !user?.permissions.includes(permission)) {
+      throw new MockHttpError(403, 'Você não tem permissão para esta ação.');
+    }
+
+    const body = match.route.handler({
+      params: match.params,
+      query: req.params,
+      body: req.body,
+      user,
+    });
     return of(new HttpResponse({ status: 200, url: req.url, body: structuredClone(body) })).pipe(
       delay(mockDelayMs),
     );

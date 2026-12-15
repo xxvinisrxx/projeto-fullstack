@@ -1,11 +1,6 @@
 <section class="container about">
   <app-section-header title="Sobre a VySweets" subtitle="Nossa história em cada pudim" />
-  <p>
-    A VySweets nasceu na cozinha de casa, com uma receita de pudim passada de geração em geração.
-    Hoje levamos esse sabor para festas, encontros e para o dia a dia de quem ama um bom doce.
-  </p>
-  <p>
-    Trabalhamos com produção artesanal e sob encomenda, garantindo frescor e qualidade em cada
-    entrega.
-  </p>
+  @if (content$ | async; as content) {
+    <p>{{ content.aboutText }}</p>
+  }
 </section>
