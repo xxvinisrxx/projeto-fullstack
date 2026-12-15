@@ -1,0 +1,135 @@
+@use 'variables' as *;
+@use 'breakpoints' as bp;
+
+// Shared building blocks for the admin panel pages.
+.admin-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+}
+
+.admin-card {
+  padding: 1.25rem;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-form {
+  display: grid;
+  gap: 1rem;
+
+  @include bp.up(md) {
+    grid-template-columns: repeat(2, 1fr);
+
+    .admin-form__full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-weight: 500;
+  }
+
+  input:not([type='checkbox']),
+  textarea,
+  select {
+    padding: 0.65rem;
+    border: 1px solid $color-border;
+    border-radius: 8px;
+    font: inherit;
+  }
+
+  .admin-form__check {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .admin-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    grid-column: 1 / -1;
+  }
+}
+
+.btn--ghost {
+  background: transparent;
+  color: $color-primary;
+  border: 1px solid $color-primary;
+
+  &:hover {
+    background: $color-bg;
+  }
+}
+
+.btn--danger {
+  background: #c0392b;
+
+  &:hover {
+    background: #962d22;
+  }
+}
+
+.btn--small {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: $color-border;
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  &--received {
+    background: #fdecc8;
+  }
+  &--preparing {
+    background: #d6e8fa;
+  }
+  &--delivered {
+    background: #d4f1dc;
+  }
+  &--cancelled {
+    background: #f6d5d1;
+  }
+}
+
+.feedback {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+
+  &--success {
+    background: #e7f6ec;
+    color: #1e6b3a;
+  }
+  &--error {
+    background: #fbe9e7;
+    color: #962d22;
+  }
+}

@@ -47,10 +47,17 @@
           <label>
             Nome
             <input type="text" formControlName="name" autocomplete="name" />
+            <app-field-error [control]="form.controls.name" />
           </label>
           <label>
             Telefone / WhatsApp
-            <input type="tel" formControlName="phone" autocomplete="tel" />
+            <input
+              type="tel"
+              formControlName="phone"
+              autocomplete="tel"
+              placeholder="(11) 99999-9999"
+            />
+            <app-field-error [control]="form.controls.phone" />
           </label>
           <label>
             Observações

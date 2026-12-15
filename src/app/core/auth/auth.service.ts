@@ -1,51 +1,41 @@
-import { computed, Injectable, signal } from '@angular/core';
-import { Permission, User } from './auth.model';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { Observable, map, tap } from 'rxjs';
+import { ApiClient } from '../api/api-client';
+import { LoginRequest, Permission, Session, User } from './auth.model';
 
-const STORAGE_KEY = 'vysweets.user';
-
-// Temporary in-memory/localStorage authentication until a backend exists.
-const MOCK_USERS: Record<string, User> = {
-  'admin@vysweets.com': {
-    name: 'Administrador',
-    email: 'admin@vysweets.com',
-    permissions: ['admin:access', 'products:manage'],
-  },
-  'equipe@vysweets.com': {
-    name: 'Equipe',
-    email: 'equipe@vysweets.com',
-    permissions: ['admin:access'],
-  },
-};
+const STORAGE_KEY = 'vysweets.session';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly currentUser = signal<User | null>(this.restore());
+  private readonly api = inject(ApiClient);
+  private readonly session = signal<Session | null>(this.restore());
 
-  readonly user = this.currentUser.asReadonly();
-  readonly isAuthenticated = computed(() => this.currentUser() !== null);
+  readonly user = computed(() => this.session()?.user ?? null);
+  readonly token = computed(() => this.session()?.token ?? null);
+  readonly isAuthenticated = computed(() => this.session() !== null);
 
-  login(email: string): boolean {
-    const user = MOCK_USERS[email.trim().toLowerCase()];
-    if (!user) {
-      return false;
-    }
-    this.currentUser.set(user);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-    return true;
+  login(credentials: LoginRequest): Observable<User> {
+    return this.api.post<Session>('/auth/login', credentials).pipe(
+      tap((session) => {
+        this.session.set(session);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+      }),
+      map((session) => session.user),
+    );
   }
 
   logout(): void {
-    this.currentUser.set(null);
+    this.session.set(null);
     localStorage.removeItem(STORAGE_KEY);
   }
 
   hasPermissions(required: readonly Permission[]): boolean {
-    const granted = this.currentUser()?.permissions ?? [];
+    const granted = this.user()?.permissions ?? [];
     return required.every((permission) => granted.includes(permission));
   }
 
-  private restore(): User | null {
+  private restore(): Session | null {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? (JSON.parse(stored) as User) : null;
+    return stored ? (JSON.parse(stored) as Session) : null;
   }
 }

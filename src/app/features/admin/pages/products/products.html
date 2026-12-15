@@ -1,29 +1,79 @@
-<h1>Produtos</h1>
+<div class="admin-page__header">
+  <h1>Produtos</h1>
+  <button class="btn btn--small" type="button" (click)="openCreate()">Novo produto</button>
+</div>
+
+@if (feedback(); as message) {
+  <p class="feedback feedback--{{ message.type }}">{{ message.text }}</p>
+}
+
+@if (formOpen()) {
+  <form class="admin-card admin-form products__form" [formGroup]="form" (ngSubmit)="save()">
+    <h2 class="admin-form__full">{{ editing() ? 'Editar produto' : 'Novo produto' }}</h2>
+    <label>
+      Nome
+      <input type="text" formControlName="name" />
+      <app-field-error [control]="form.controls.name" />
+    </label>
+    <label>
+      Preço (R$)
+      <input type="number" step="0.01" min="0" formControlName="price" />
+      <app-field-error [control]="form.controls.price" />
+    </label>
+    <label class="admin-form__full">
+      Descrição curta (card)
+      <input type="text" formControlName="shortDescription" />
+      <app-field-error [control]="form.controls.shortDescription" />
+    </label>
+    <label class="admin-form__full">
+      Descrição completa
+      <textarea rows="3" formControlName="description"></textarea>
+      <app-field-error [control]="form.controls.description" />
+    </label>
+    <label class="admin-form__check">
+      <input type="checkbox" formControlName="featured" />
+      Destaque na página inicial
+    </label>
+    <div class="admin-form__actions">
+      <button class="btn btn--small" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Salvando...' : 'Salvar' }}
+      </button>
+      <button class="btn btn--small btn--ghost" type="button" (click)="closeForm()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+}
+
 @if (products$ | async; as state) {
   @if (state.status === 'loading') {
     <app-loader />
   } @else if (state.status === 'error') {
-    <p>{{ state.error.message }}</p>
+    <p class="feedback feedback--error">{{ state.error.message }}</p>
   } @else {
-    <div class="products">
-      <table>
-        <thead>
-          <tr>
-            <th>Nome</th>
-            <th>Preço</th>
-            <th>Destaque</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (product of state.data; track product.slug) {
-            <tr>
-              <td>{{ product.name }}</td>
-              <td>{{ product.price | currency }}</td>
-              <td>{{ product.featured ? 'Sim' : 'Não' }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+    <ul class="admin-list">
+      @for (product of state.data; track product.slug) {
+        <li class="admin-card products__item">
+          <div>
+            <strong>{{ product.name }}</strong>
+            @if (product.featured) {
+              <span class="badge">Destaque</span>
+            }
+            <p>{{ product.shortDescription }}</p>
+          </div>
+          <div class="products__actions">
+            <strong>{{ product.price | currency }}</strong>
+            <button class="btn btn--small btn--ghost" type="button" (click)="openEdit(product)">
+              Editar
+            </button>
+            <button class="btn btn--small btn--danger" type="button" (click)="remove(product)">
+              Excluir
+            </button>
+          </div>
+        </li>
+      } @empty {
+        <p>Nenhum produto cadastrado.</p>
+      }
+    </ul>
   }
 }

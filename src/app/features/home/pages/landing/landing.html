@@ -1,7 +1,9 @@
 <section class="hero">
   <div class="container hero__content">
-    <h1>Pudins artesanais que derretem na boca</h1>
-    <p>Receitas de família, ingredientes selecionados e muito carinho em cada pedaço.</p>
+    @if (content$ | async; as content) {
+      <h1>{{ content.heroTitle }}</h1>
+      <p>{{ content.heroSubtitle }}</p>
+    }
     <a class="btn" routerLink="/cardapio">Ver cardápio</a>
   </div>
 </section>

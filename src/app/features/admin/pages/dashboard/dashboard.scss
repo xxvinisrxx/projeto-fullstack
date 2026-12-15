@@ -1,0 +1,37 @@
+@use 'styles/breakpoints' as bp;
+
+.dashboard__stats {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  grid-template-columns: repeat(2, 1fr);
+
+  @include bp.up(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .admin-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+
+  strong {
+    font-size: 1.6rem;
+  }
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.dashboard__order {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid #ecdcc8;
+}

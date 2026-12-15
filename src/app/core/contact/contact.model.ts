@@ -8,3 +8,7 @@ export interface ContactReceipt {
   id: string;
   receivedAt: string;
 }
+
+export interface StoredContactMessage extends ContactMessage, ContactReceipt {
+  read: boolean;
+}

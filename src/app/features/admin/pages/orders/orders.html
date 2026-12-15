@@ -1,0 +1,63 @@
+<div class="admin-page__header">
+  <h1>Encomendas</h1>
+  <label class="orders__filter">
+    Status
+    <select [formControl]="statusFilter">
+      <option value="all">Todas</option>
+      @for (status of statusLabels | keyvalue: preserveOrder; track status.key) {
+        <option [value]="status.key">{{ status.value }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+@if (error()) {
+  <p class="feedback feedback--error">{{ error() }}</p>
+}
+
+@if (state$ | async; as state) {
+  @if (state.status === 'loading') {
+    <app-loader />
+  } @else if (state.status === 'error') {
+    <p class="feedback feedback--error">{{ state.error.message }}</p>
+  } @else {
+    <ul class="admin-list">
+      @for (order of state.data; track order.id) {
+        <li class="admin-card orders__item">
+          <div class="orders__head">
+            <div>
+              <strong>{{ order.id }}</strong> · {{ order.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+              <div>{{ order.customer.name }} · {{ order.customer.phone }}</div>
+            </div>
+            <select
+              [value]="order.status"
+              (change)="changeStatus(order, $any($event.target).value)"
+              aria-label="Alterar status"
+            >
+              @for (status of statusLabels | keyvalue: preserveOrder; track status.key) {
+                <option [value]="status.key">{{ status.value }}</option>
+              }
+            </select>
+          </div>
+          <ul class="orders__items">
+            @for (item of order.items; track item.slug) {
+              <li>
+                {{ item.quantity }}x {{ item.name }} —
+                {{ item.unitPrice * item.quantity | currency }}
+              </li>
+            }
+          </ul>
+          @if (order.customer.notes) {
+            <p class="orders__notes">Obs.: {{ order.customer.notes }}</p>
+          }
+          <div class="orders__footer">
+            <span class="badge badge--{{ order.status }}">{{ statusLabels[order.status] }}</span>
+            <strong>{{ order.total | currency }}</strong>
+          </div>
+        </li>
+      } @empty {
+        <p>Nenhuma encomenda encontrada.</p>
+      }
+    </ul>
+  }
+}

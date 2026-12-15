@@ -1,0 +1,31 @@
+.orders__filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+select {
+  padding: 0.5rem;
+  border: 1px solid #ecdcc8;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.orders__head,
+.orders__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.orders__items {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+}
+
+.orders__notes {
+  margin: 0 0 0.75rem;
+  color: #7a6552;
+}

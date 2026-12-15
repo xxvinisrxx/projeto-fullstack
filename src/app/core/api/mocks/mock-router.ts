@@ -1,15 +1,20 @@
 import { HttpParams } from '@angular/common/http';
+import { Permission } from '../../auth/auth.model';
+import { MockUser } from './data/users.mock';
 
 export interface MockRequest {
   params: Record<string, string>;
   query: HttpParams;
   body: unknown;
+  user: MockUser | null;
 }
 
 export interface MockRoute {
   method: 'GET' | 'POST' | 'PUT' | 'DELETE';
   /** Path relative to the API base URL, e.g. `/products/:slug`. */
   path: string;
+  /** When set, the request must carry a token of a user with this permission. */
+  permission?: Permission;
   handler: (request: MockRequest) => unknown;
 }
 
@@ -26,7 +31,7 @@ export function resolveMockRoute(
   routes: readonly MockRoute[],
   method: string,
   path: string,
-): { handler: MockRoute['handler']; params: Record<string, string> } | null {
+): { route: MockRoute; params: Record<string, string> } | null {
   const segments = path.split('/').filter(Boolean);
 
   for (const route of routes) {
@@ -44,7 +49,7 @@ export function resolveMockRoute(
     });
 
     if (matches) {
-      return { handler: route.handler, params };
+      return { route, params };
     }
   }
   return null;
