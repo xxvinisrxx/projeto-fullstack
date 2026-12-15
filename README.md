@@ -17,6 +17,7 @@ src/
     └── features/              # uma pasta por página pai
         ├── home/              # /  e  /sobre
         ├── menu/              # /cardapio  e  /cardapio/:slug
+        ├── partners/          # /parceiros (mapa de parceiros + vire parceiro)
         ├── contact/           # /contato
         ├── auth/              # páginas /admin/login  e  /admin/sem-permissao
         ├── admin/             # /admin/painel  e  /admin/produtos (protegido)
@@ -70,6 +71,7 @@ O painel não tem link no site público: acesse digitando `/admin` na URL. Sem l
 | Encomendas (lista, filtro e status) | `/admin/encomendas` | `orders:manage` |
 | Produtos (criar, editar, excluir) | `/admin/produtos` | `products:manage` |
 | Mensagens do contato | `/admin/mensagens` | `messages:manage` |
+| Parceiros (cadastro com localização no mapa) | `/admin/parceiros` | `partners:manage` |
 | Conteúdo do site (textos e contatos) | `/admin/conteudo` | `content:manage` |
 
 O painel tem layout próprio (sem header/footer do site). As abas sem permissão ficam ocultas e também
@@ -158,3 +160,9 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Mapa de parceiros
+
+O mapa usa [Leaflet](https://leafletjs.com) com os tiles do OpenStreetMap, sem chave de API. O componente fica em `shared/components/partner-map`. Para cadastrar um parceiro, abra `/admin/parceiros`, clique em "Novo parceiro" e marque a localização clicando no mapa.
+
+O botão do WhatsApp em `/parceiros` usa o telefone cadastrado em "Conteúdo do site". Se o site tiver muito tráfego, troque os tiles por um provedor dedicado (MapTiler, Stadia etc.), conforme a política de uso do OpenStreetMap.

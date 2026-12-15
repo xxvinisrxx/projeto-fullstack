@@ -1,0 +1,62 @@
+<section class="container partners">
+  <app-section-header
+    title="Nossos parceiros"
+    subtitle="Encontre os pudins VySweets perto de você"
+  />
+
+  @if (partners$ | async; as state) {
+    @if (state.status === 'error') {
+      <p class="partners__error">{{ state.error.message }}</p>
+    } @else {
+      <div class="partners__grid">
+        <app-partner-map
+          class="partners__map"
+          [partners]="state.status === 'success' ? state.data : []"
+        />
+        <ul class="partners__list">
+          @if (state.status === 'success') {
+            @for (partner of state.data; track partner.id) {
+              <li class="partners__item">
+                <strong>{{ partner.name }}</strong>
+                <span class="partners__category">{{ partner.category }}</span>
+                <span>{{ partner.address }} · {{ partner.city }}</span>
+                @if (partner.instagram) {
+                  <span>{{ partner.instagram }}</span>
+                }
+              </li>
+            } @empty {
+              <li>Em breve novos parceiros por aqui.</li>
+            }
+          }
+        </ul>
+      </div>
+    }
+  }
+</section>
+
+<section class="become" id="vire-parceiro">
+  <div class="container">
+    <app-section-header
+      title="Vire nosso parceiro"
+      subtitle="Leve os pudins artesanais da VySweets para o seu negócio"
+    />
+    <div class="become__benefits">
+      @for (benefit of benefits; track benefit.title) {
+        <div class="become__benefit">
+          <strong>{{ benefit.title }}</strong>
+          <p>{{ benefit.text }}</p>
+        </div>
+      }
+    </div>
+
+    @if (contact$ | async; as contact) {
+      <div class="become__contact">
+        <a class="btn become__whatsapp" [href]="contact.whatsapp" target="_blank" rel="noopener">
+          Falar no WhatsApp
+        </a>
+        <a class="become__link" [href]="contact.tel">Telefone: {{ contact.phone }}</a>
+        <a class="become__link" [href]="'mailto:' + contact.email">E-mail: {{ contact.email }}</a>
+      </div>
+    }
+  </div>
+</section>

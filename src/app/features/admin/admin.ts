@@ -14,6 +14,7 @@ const TABS: AdminTab[] = [
   { label: 'Encomendas', path: 'encomendas', permission: 'orders:manage' },
   { label: 'Produtos', path: 'produtos', permission: 'products:manage' },
   { label: 'Mensagens', path: 'mensagens', permission: 'messages:manage' },
+  { label: 'Parceiros', path: 'parceiros', permission: 'partners:manage' },
   { label: 'Conteúdo do site', path: 'conteudo', permission: 'content:manage' },
 ];
 

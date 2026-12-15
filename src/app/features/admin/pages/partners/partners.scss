@@ -1,0 +1,53 @@
+@use 'styles/breakpoints' as bp;
+
+.admin-partners__layout {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  @include bp.up(lg) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+}
+
+.admin-partners__map {
+  height: 360px;
+}
+
+.admin-partners__hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.admin-partners__error {
+  margin: 0;
+  color: #c0392b;
+}
+
+.admin-partners__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  .badge {
+    margin-left: 0.5rem;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    color: #7a6552;
+  }
+}
+
+.admin-partners__actions {
+  display: flex;
+  gap: 0.5rem;
+}
