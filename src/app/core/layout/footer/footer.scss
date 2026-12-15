@@ -1,0 +1,26 @@
+@use 'styles/variables' as *;
+@use 'styles/breakpoints' as bp;
+
+.footer {
+  padding: 1.5rem 0;
+  background: $color-text;
+  color: $color-accent;
+  font-size: 0.9rem;
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+
+  @include bp.up(md) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

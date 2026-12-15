@@ -1,0 +1,37 @@
+@use 'styles/variables' as *;
+@use 'styles/breakpoints' as bp;
+
+.product-detail {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: $color-surface;
+  border-radius: $radius;
+  box-shadow: $shadow;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  strong {
+    font-size: 1.5rem;
+    color: $color-primary;
+  }
+}
+
+.product-detail__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  text-align: center;
+
+  @include bp.up(sm) {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.product-detail__empty {
+  text-align: center;
+}

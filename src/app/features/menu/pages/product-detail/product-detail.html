@@ -1,0 +1,15 @@
+@if (product(); as product) {
+  <article class="product-detail">
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.description }}</p>
+    <strong>{{ product.price | currency }}</strong>
+    <div class="product-detail__actions">
+      <a class="btn" routerLink="/contato">Encomendar</a>
+      <a routerLink="/cardapio">Voltar ao cardápio</a>
+    </div>
+  </article>
+} @else {
+  <p class="product-detail__empty">
+    Produto não encontrado. <a routerLink="/cardapio">Voltar ao cardápio</a>
+  </p>
+}

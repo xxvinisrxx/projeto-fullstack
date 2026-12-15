@@ -1,0 +1,36 @@
+@use 'styles/variables' as *;
+@use 'styles/breakpoints' as bp;
+
+.admin {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+
+  @include bp.up(md) {
+    flex-direction: row;
+  }
+}
+
+.admin__nav {
+  display: flex;
+  gap: 1rem;
+
+  @include bp.up(md) {
+    flex-direction: column;
+    min-width: 180px;
+  }
+
+  a {
+    text-decoration: none;
+    font-weight: 500;
+
+    &.active {
+      color: $color-primary;
+    }
+  }
+}
+
+.admin__content {
+  flex: 1;
+}

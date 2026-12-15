@@ -1,0 +1,5 @@
+<div class="product-list">
+  @for (product of products; track product.slug) {
+    <app-product-card [product]="product" />
+  }
+</div>
