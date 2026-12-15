@@ -4,6 +4,9 @@
   @if (sent()) {
     <p class="contact__success">Mensagem enviada! Em breve entraremos em contato.</p>
   }
+  @if (error()) {
+    <p class="contact__error">{{ error() }}</p>
+  }
 
   <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()">
     <label>
@@ -18,6 +21,8 @@
       Mensagem
       <textarea rows="5" formControlName="message"></textarea>
     </label>
-    <button class="btn" type="submit">Enviar</button>
+    <button class="btn" type="submit" [disabled]="sending()">
+      {{ sending() ? 'Enviando...' : 'Enviar' }}
+    </button>
   </form>
 </section>

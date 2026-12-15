@@ -1,5 +1,13 @@
-<div class="product-list">
-  @for (product of products; track product.slug) {
-    <app-product-card [product]="product" />
+@if (products$ | async; as state) {
+  @if (state.status === 'loading') {
+    <app-loader />
+  } @else if (state.status === 'error') {
+    <p class="product-list__error">{{ state.error.message }}</p>
+  } @else {
+    <div class="product-list">
+      @for (product of state.data; track product.slug) {
+        <app-product-card [product]="product" />
+      }
+    </div>
   }
-</div>
+}

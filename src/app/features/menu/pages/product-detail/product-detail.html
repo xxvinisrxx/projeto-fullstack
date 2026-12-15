@@ -1,15 +1,34 @@
-@if (product(); as product) {
-  <article class="product-detail">
-    <h2>{{ product.name }}</h2>
-    <p>{{ product.description }}</p>
-    <strong>{{ product.price | currency }}</strong>
-    <div class="product-detail__actions">
-      <a class="btn" routerLink="/contato">Encomendar</a>
-      <a routerLink="/cardapio">Voltar ao cardápio</a>
-    </div>
-  </article>
-} @else {
-  <p class="product-detail__empty">
-    Produto não encontrado. <a routerLink="/cardapio">Voltar ao cardápio</a>
-  </p>
+@if (product$ | async; as state) {
+  @if (state.status === 'loading') {
+    <app-loader />
+  } @else if (state.status === 'error') {
+    <p class="product-detail__empty">
+      {{ state.error.message }} <a routerLink="/cardapio">Voltar ao cardápio</a>
+    </p>
+  } @else {
+    <article class="product-detail">
+      <h2>{{ state.data.name }}</h2>
+      <p>{{ state.data.description }}</p>
+      <strong>{{ state.data.price | currency }}</strong>
+
+      <div class="product-detail__quantity">
+        <button type="button" aria-label="Diminuir" (click)="changeQuantity(-1)">−</button>
+        <span>{{ quantity() }}</span>
+        <button type="button" aria-label="Aumentar" (click)="changeQuantity(1)">+</button>
+      </div>
+
+      @if (added()) {
+        <p class="product-detail__added">
+          Adicionado à encomenda! <a routerLink="/encomenda">Ver encomenda</a>
+        </p>
+      }
+
+      <div class="product-detail__actions">
+        <button class="btn" type="button" (click)="addToCart(state.data)">
+          Adicionar à encomenda
+        </button>
+        <a routerLink="/cardapio">Voltar ao cardápio</a>
+      </div>
+    </article>
+  }
 }

@@ -51,3 +51,8 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.featured__error {
+  text-align: center;
+  color: $color-muted;
+}

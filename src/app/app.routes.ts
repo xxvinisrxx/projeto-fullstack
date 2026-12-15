@@ -16,6 +16,10 @@ export const routes: Routes = [
     loadChildren: () => import('./features/contact/contact.routes').then((m) => m.CONTACT_ROUTES),
   },
   {
+    path: 'encomenda',
+    loadChildren: () => import('./features/order/order.routes').then((m) => m.ORDER_ROUTES),
+  },
+  {
     path: 'acesso',
     loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },

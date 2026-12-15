@@ -1,0 +1,26 @@
+<section class="container confirmation">
+  @if (order$ | async; as state) {
+    @if (state.status === 'loading') {
+      <app-loader />
+    } @else if (state.status === 'error') {
+      <p>{{ state.error.message }}</p>
+      <a class="btn" routerLink="/cardapio">Voltar ao cardápio</a>
+    } @else {
+      <h1>Encomenda recebida!</h1>
+      <p>
+        Obrigado, {{ state.data.customer.name }}. Seu pedido
+        <strong>{{ state.data.id }}</strong> foi registrado e entraremos em contato pelo telefone
+        {{ state.data.customer.phone }}.
+      </p>
+      <ul>
+        @for (item of state.data.items; track item.slug) {
+          <li>
+            {{ item.quantity }}x {{ item.name }} — {{ item.unitPrice * item.quantity | currency }}
+          </li>
+        }
+      </ul>
+      <p class="confirmation__total">Total: {{ state.data.total | currency }}</p>
+      <a class="btn" routerLink="/">Voltar ao início</a>
+    }
+  }
+</section>
