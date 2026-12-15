@@ -18,7 +18,7 @@ src/
         ├── home/              # /  e  /sobre
         ├── menu/              # /cardapio  e  /cardapio/:slug
         ├── contact/           # /contato
-        ├── auth/              # /acesso/login  e  /acesso/sem-permissao
+        ├── auth/              # páginas /admin/login  e  /admin/sem-permissao
         ├── admin/             # /admin/painel  e  /admin/produtos (protegido)
         └── not-found/         # 404
 ```
@@ -31,16 +31,23 @@ src/
 
 ## Permissões (guards)
 
-- `authGuard`: exige usuário logado; senão redireciona para `/acesso/login?returnUrl=...`.
-- `permissionGuard`: lê `data.permissions` da rota e exige todas; senão redireciona para `/acesso/sem-permissao`.
+- `authGuard`: exige usuário logado; senão redireciona para `/admin/login?returnUrl=...`.
+- `permissionGuard`: lê `data.permissions` da rota e exige todas; senão redireciona para `/admin/sem-permissao`.
 - Use `canMatch` na rota pai (o chunk nem é baixado sem permissão) e `canActivate` nas filhas.
 
 ```ts
 {
   path: 'admin',
-  canMatch: [authGuard, permissionGuard],
-  data: { permissions: ['admin:access'] },
-  loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+  children: [
+    { path: 'login', canActivate: [guestGuard], loadComponent: ... },
+    { path: 'sem-permissao', loadComponent: ... },
+    {
+      path: '',
+      canMatch: [authGuard, permissionGuard],
+      data: { permissions: ['admin:access'] },
+      loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+    },
+  ],
 }
 ```
 
@@ -53,6 +60,9 @@ Enquanto não há backend, o login (e-mail + senha) é validado pelo endpoint mo
 | `equipe@vysweets.com` | `equipe123` | Visão geral, Encomendas, Mensagens |
 
 ## Painel administrativo (`/admin`)
+
+O painel não tem link no site público: acesse digitando `/admin` na URL. Sem login, você vai para
+`/admin/login`; já logado, `/admin/login` leva direto ao painel.
 
 | Aba | Rota | Permissão |
 | --- | --- | --- |

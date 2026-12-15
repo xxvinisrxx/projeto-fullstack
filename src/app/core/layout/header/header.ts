@@ -1,7 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService } from '../../auth/auth.service';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CartStore } from '../../cart/cart.store';
 
 interface NavLink {
@@ -17,8 +16,6 @@ interface NavLink {
   templateUrl: './header.html',
 })
 export class Header {
-  protected readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
   protected readonly cartCount$ = inject(CartStore).count$;
 
   protected readonly menuOpen = signal(false);
@@ -35,11 +32,5 @@ export class Header {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
-  }
-
-  protected logout(): void {
-    this.auth.logout();
-    this.closeMenu();
-    this.router.navigateByUrl('/');
   }
 }

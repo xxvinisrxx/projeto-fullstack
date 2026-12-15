@@ -9,5 +9,5 @@ export const permissionGuard: CanMatchFn & CanActivateFn = (route) => {
   const router = inject(Router);
   const required = (route.data?.['permissions'] ?? []) as Permission[];
 
-  return auth.hasPermissions(required) ? true : router.createUrlTree(['/acesso/sem-permissao']);
+  return auth.hasPermissions(required) ? true : router.createUrlTree(['/admin/sem-permissao']);
 };

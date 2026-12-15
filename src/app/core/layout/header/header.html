@@ -33,10 +33,6 @@
           <span class="header__badge">{{ count }}</span>
         }
       </a>
-      @if (auth.isAuthenticated()) {
-        <a routerLink="/admin" routerLinkActive="active" (click)="closeMenu()">Admin</a>
-        <button class="header__logout" type="button" (click)="logout()">Sair</button>
-      }
     </nav>
   </div>
 </header>

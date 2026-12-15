@@ -1,14 +1,33 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/guards/auth.guard';
+import { guestGuard } from './core/auth/guards/guest.guard';
 import { permissionGuard } from './core/auth/guards/permission.guard';
 import { PublicLayout } from './core/layout/public-layout/public-layout';
 
 export const routes: Routes = [
+  // Not linked anywhere on the public site: reachable only by typing /admin.
   {
     path: 'admin',
-    canMatch: [authGuard, permissionGuard],
-    data: { permissions: ['admin:access'] },
-    loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+    children: [
+      {
+        path: 'login',
+        title: 'Entrar | VySweets',
+        canActivate: [guestGuard],
+        loadComponent: () => import('./features/auth/pages/login/login').then((m) => m.Login),
+      },
+      {
+        path: 'sem-permissao',
+        title: 'Acesso negado | VySweets',
+        loadComponent: () =>
+          import('./features/auth/pages/forbidden/forbidden').then((m) => m.Forbidden),
+      },
+      {
+        path: '',
+        canMatch: [authGuard, permissionGuard],
+        data: { permissions: ['admin:access'] },
+        loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+      },
+    ],
   },
   {
     path: '',
@@ -30,10 +49,6 @@ export const routes: Routes = [
       {
         path: 'encomenda',
         loadChildren: () => import('./features/order/order.routes').then((m) => m.ORDER_ROUTES),
-      },
-      {
-        path: 'acesso',
-        loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
       },
       {
         path: '**',

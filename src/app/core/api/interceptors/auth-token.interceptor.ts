@@ -16,7 +16,7 @@ export const authTokenInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((error: ApiError) => {
       if (error.status === 401 && token) {
         auth.logout();
-        router.navigate(['/acesso/login'], { queryParams: { returnUrl: router.url } });
+        router.navigate(['/admin/login'], { queryParams: { returnUrl: router.url } });
       }
       return throwError(() => error);
     }),

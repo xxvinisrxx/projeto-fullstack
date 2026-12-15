@@ -80,16 +80,6 @@
   }
 }
 
-.header__logout {
-  align-self: flex-start;
-  padding: 0;
-  background: none;
-  border: none;
-  color: $color-muted;
-  font: inherit;
-  cursor: pointer;
-}
-
 .header__cart {
   display: inline-flex;
   align-items: center;
