@@ -34,25 +34,6 @@
   }
 }
 
-.featured {
-  padding: 3rem 1rem;
-}
-
-.featured__grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: 1fr;
-
-  @include bp.up(sm) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @include bp.up(lg) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.featured__error {
-  text-align: center;
-  color: $color-muted;
+.home-placeholder {
+  min-height: 320px;
 }

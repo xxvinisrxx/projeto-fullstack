@@ -72,7 +72,7 @@ O painel não tem link no site público: acesse digitando `/admin` na URL. Sem l
 | Produtos (criar, editar, excluir) | `/admin/produtos` | `products:manage` |
 | Mensagens do contato | `/admin/mensagens` | `messages:manage` |
 | Parceiros (cadastro com localização no mapa) | `/admin/parceiros` | `partners:manage` |
-| Conteúdo do site (textos e contatos) | `/admin/conteudo` | `content:manage` |
+| Conteúdo do site (textos, contatos e seções da página inicial) | `/admin/conteudo` | `content:manage` |
 
 O painel tem layout próprio (sem header/footer do site). As abas sem permissão ficam ocultas e também
 são bloqueadas pelo `permissionGuard`.
@@ -166,3 +166,7 @@ For more information on using the Angular CLI, including detailed command refere
 O mapa usa [Leaflet](https://leafletjs.com) com os tiles do OpenStreetMap, sem chave de API. O componente fica em `shared/components/partner-map`. Para cadastrar um parceiro, abra `/admin/parceiros`, clique em "Novo parceiro" e marque a localização clicando no mapa.
 
 O botão do WhatsApp em `/parceiros` usa o telefone cadastrado em "Conteúdo do site". Se o site tiver muito tráfego, troque os tiles por um provedor dedicado (MapTiler, Stadia etc.), conforme a política de uso do OpenStreetMap.
+
+## Seções da página inicial
+
+Em `/admin/conteudo`, a área "Seções da página inicial" liga ou desliga as seções Cardápio, Sobre, Parceiros e Contato, que aparecem na tela Início abaixo do topo. A lista e a ordem ficam em `HOME_SECTIONS` (`core/site-content/site-content.model.ts`). Cada seção é um componente em `features/home/components/` e é carregada com `@defer (on viewport)`. Assim, o mapa (Leaflet) só é baixado quando a seção Parceiros está ligada e aparece na tela.

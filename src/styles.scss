@@ -61,3 +61,37 @@ a {
     cursor: not-allowed;
   }
 }
+
+.btn.btn--outline {
+  background: transparent;
+  color: $color-primary;
+  border: 1px solid $color-primary;
+
+  &:hover {
+    background: $color-primary;
+    color: #fff;
+  }
+}
+
+// Optional sections rendered on the home page (see Admin > Conteúdo do site).
+.home-section {
+  padding: 3rem 1rem;
+}
+
+.home-section--alt {
+  padding: 3rem 0;
+  background: $color-surface;
+}
+
+.home-section__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.home-section__error {
+  text-align: center;
+  color: $color-muted;
+}

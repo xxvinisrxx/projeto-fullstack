@@ -10,4 +10,5 @@ export const SITE_CONTENT_MOCK: SiteContent = {
   phone: '(11) 99999-0000',
   email: 'contato@vysweets.com',
   instagram: '@vysweets',
+  homeSections: { menu: true, about: false, partners: false, contact: false },
 };
