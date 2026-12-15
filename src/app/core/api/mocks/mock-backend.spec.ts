@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom } from 'rxjs';
+import { filter, firstValueFrom } from 'rxjs';
 import { AuthService } from '../../auth/auth.service';
 import { OrderService } from '../../orders/order.service';
+import { PartnerService } from '../../partners/partner.service';
 import { ProductService } from '../../products/product.service';
 import { ApiError } from '../api-error';
 import { provideApi } from '../provide-api';
@@ -49,5 +50,31 @@ describe('mock backend', () => {
       TestBed.inject(ProductService).delete('pudim-de-coco'),
     ).catch((e: ApiError) => e);
     expect((error as ApiError).status).toBe(403);
+  });
+
+  it('should list partners publicly and only let partners:manage create them', async () => {
+    const partners = TestBed.inject(PartnerService);
+    const input = {
+      name: 'Doceria Teste',
+      category: 'Doceria',
+      address: 'Rua A, 1',
+      city: 'São Paulo - SP',
+      lat: -23.5,
+      lng: -46.6,
+    };
+    expect((await firstValueFrom(partners.partners$)).length).toBe(3);
+
+    const denied = await firstValueFrom(partners.create(input)).catch((e: ApiError) => e);
+    expect((denied as ApiError).status).toBe(401);
+
+    await firstValueFrom(
+      TestBed.inject(AuthService).login({ email: 'admin@vysweets.com', password: 'admin123' }),
+    );
+    await firstValueFrom(partners.create(input));
+    // partners$ replays the cached list first, then emits the refetched one.
+    const updated = await firstValueFrom(
+      partners.partners$.pipe(filter((list) => list.length > 3)),
+    );
+    expect(updated.map((p) => p.name)).toContain('Doceria Teste');
   });
 });

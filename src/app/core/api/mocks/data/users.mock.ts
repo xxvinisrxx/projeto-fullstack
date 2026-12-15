@@ -16,6 +16,7 @@ export const USERS_MOCK: MockUser[] = [
       'products:manage',
       'messages:manage',
       'content:manage',
+      'partners:manage',
     ],
   },
   {

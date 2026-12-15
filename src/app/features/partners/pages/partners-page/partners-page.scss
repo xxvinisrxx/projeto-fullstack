@@ -1,0 +1,110 @@
+@use 'styles/variables' as *;
+@use 'styles/breakpoints' as bp;
+
+.partners {
+  padding: 3rem 1rem;
+}
+
+.partners__grid {
+  display: grid;
+  gap: 1.5rem;
+
+  @include bp.up(lg) {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.partners__map {
+  height: 360px;
+
+  @include bp.up(lg) {
+    height: 460px;
+  }
+}
+
+.partners__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.up(lg) {
+    max-height: 460px;
+    overflow-y: auto;
+  }
+}
+
+.partners__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem;
+  background: $color-surface;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+.partners__category {
+  color: $color-primary;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.partners__error {
+  color: #c0392b;
+  text-align: center;
+}
+
+.become {
+  padding: 3rem 0;
+  background: $color-surface;
+}
+
+.become__benefits {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  @include bp.up(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.become__benefit {
+  padding: 1.25rem;
+  background: $color-bg;
+  border-radius: $radius;
+  text-align: center;
+
+  p {
+    margin: 0.5rem 0 0;
+  }
+}
+
+.become__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+
+  @include bp.up(md) {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+}
+
+.become__whatsapp {
+  background: #25d366;
+
+  &:hover {
+    background: #1da851;
+  }
+}
+
+.become__link {
+  color: $color-text;
+  font-weight: 600;
+}

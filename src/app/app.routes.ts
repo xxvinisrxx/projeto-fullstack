@@ -42,6 +42,11 @@ export const routes: Routes = [
         loadChildren: () => import('./features/menu/menu.routes').then((m) => m.MENU_ROUTES),
       },
       {
+        path: 'parceiros',
+        loadChildren: () =>
+          import('./features/partners/partners.routes').then((m) => m.PARTNERS_ROUTES),
+      },
+      {
         path: 'contato',
         loadChildren: () =>
           import('./features/contact/contact.routes').then((m) => m.CONTACT_ROUTES),

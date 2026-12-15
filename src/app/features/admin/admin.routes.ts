@@ -35,6 +35,13 @@ export const ADMIN_ROUTES: Routes = [
         loadComponent: () => import('./pages/messages/messages').then((m) => m.Messages),
       },
       {
+        path: 'parceiros',
+        title: 'Parceiros | Admin VySweets',
+        canActivate: [permissionGuard],
+        data: { permissions: ['partners:manage'] },
+        loadComponent: () => import('./pages/partners/partners').then((m) => m.Partners),
+      },
+      {
         path: 'conteudo',
         title: 'Conteúdo do site | Admin VySweets',
         canActivate: [permissionGuard],

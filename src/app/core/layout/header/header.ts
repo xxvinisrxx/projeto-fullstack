@@ -23,6 +23,7 @@ export class Header {
     { label: 'Início', path: '/', exact: true },
     { label: 'Sobre', path: '/sobre' },
     { label: 'Cardápio', path: '/cardapio' },
+    { label: 'Parceiros', path: '/parceiros' },
     { label: 'Contato', path: '/contato' },
   ];
 

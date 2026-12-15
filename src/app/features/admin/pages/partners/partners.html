@@ -1,0 +1,100 @@
+<div class="admin-page__header">
+  <h1>Parceiros</h1>
+  <button class="btn btn--small" type="button" (click)="openCreate()">Novo parceiro</button>
+</div>
+
+@if (feedback(); as message) {
+  <p class="feedback feedback--{{ message.type }}">{{ message.text }}</p>
+}
+
+@if (partners$ | async; as state) {
+  @if (state.status === 'loading') {
+    <app-loader />
+  } @else if (state.status === 'error') {
+    <p class="feedback feedback--error">{{ state.error.message }}</p>
+  } @else {
+    <div class="admin-partners__layout">
+      <div class="admin-partners__map-wrapper">
+        <app-partner-map
+          class="admin-partners__map"
+          [partners]="state.data"
+          [selected]="location()"
+          [pickable]="formOpen()"
+          (picked)="pick($event)"
+        />
+        @if (formOpen()) {
+          <p class="admin-partners__hint">
+            @if (location(); as point) {
+              Local selecionado: {{ point.lat | number: '1.5-5' }},
+              {{ point.lng | number: '1.5-5' }} (clique no mapa para mudar)
+            } @else {
+              Clique no mapa para marcar a localização do parceiro.
+            }
+          </p>
+        }
+      </div>
+
+      @if (formOpen()) {
+        <form class="admin-card admin-form" [formGroup]="form" (ngSubmit)="save()">
+          <h2 class="admin-form__full">{{ editing() ? 'Editar parceiro' : 'Novo parceiro' }}</h2>
+          <label class="admin-form__full">
+            Nome
+            <input type="text" formControlName="name" />
+            <app-field-error [control]="form.controls.name" />
+          </label>
+          <label>
+            Categoria
+            <input type="text" formControlName="category" placeholder="Cafeteria, Padaria..." />
+            <app-field-error [control]="form.controls.category" />
+          </label>
+          <label>
+            Instagram
+            <input type="text" formControlName="instagram" placeholder="@parceiro" />
+          </label>
+          <label class="admin-form__full">
+            Endereço
+            <input type="text" formControlName="address" />
+            <app-field-error [control]="form.controls.address" />
+          </label>
+          <label class="admin-form__full">
+            Cidade
+            <input type="text" formControlName="city" placeholder="São Paulo - SP" />
+            <app-field-error [control]="form.controls.city" />
+          </label>
+          @if (locationError()) {
+            <p class="admin-form__full admin-partners__error">Selecione a localização no mapa.</p>
+          }
+          <div class="admin-form__actions">
+            <button class="btn btn--small" type="submit" [disabled]="saving()">
+              {{ saving() ? 'Salvando...' : 'Salvar' }}
+            </button>
+            <button class="btn btn--small btn--ghost" type="button" (click)="closeForm()">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+
+    <ul class="admin-list">
+      @for (partner of state.data; track partner.id) {
+        <li class="admin-card admin-partners__item">
+          <div>
+            <strong>{{ partner.name }}</strong> <span class="badge">{{ partner.category }}</span>
+            <p>{{ partner.address }} · {{ partner.city }}</p>
+          </div>
+          <div class="admin-partners__actions">
+            <button class="btn btn--small btn--ghost" type="button" (click)="openEdit(partner)">
+              Editar
+            </button>
+            <button class="btn btn--small btn--danger" type="button" (click)="remove(partner)">
+              Excluir
+            </button>
+          </div>
+        </li>
+      } @empty {
+        <p>Nenhum parceiro cadastrado.</p>
+      }
+    </ul>
+  }
+}

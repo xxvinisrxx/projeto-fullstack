@@ -1,5 +1,10 @@
 export type Permission =
-  'admin:access' | 'orders:manage' | 'products:manage' | 'messages:manage' | 'content:manage';
+  | 'admin:access'
+  | 'orders:manage'
+  | 'products:manage'
+  | 'messages:manage'
+  | 'content:manage'
+  | 'partners:manage';
 
 export interface User {
   name: string;
